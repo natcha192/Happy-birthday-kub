@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+body{font-family:Arial;background:linear-gradient(135deg,#ffdce5,#ffeec8);display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.card{background:#fff;padding:30px;border-radius:20px;max-width:600px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+button{padding:12px 24px;border:none;border-radius:30px;background:#ff5b82;color:#fff;font-size:18px;cursor:pointer}
+#cake,#message{display:none} .candle{width:12px;height:50px;background:#5fa8ff;margin:20px auto;position:relative}
+.flame{width:18px;height:18px;background:gold;border-radius:50%;position:absolute;left:-3px;top:-16px}
+.layer{width:180px;height:70px;background:#ffb347;border-radius:12px;margin:auto}
+</style></head><body>
+<div class="card">
+<div id="cover"><h1>💌 มีข้อความถึงคนพิเศษ</h1><button onclick="openCard()">เปิดการ์ด</button></div>
+<div id="cake"><h1>🎂 Happy Birthday 🎂</h1><div class="candle"><div id="flame" class="flame"></div></div><div class="layer"></div><button onclick="blowCake()">🎂 เป่าเค้ก</button><div id="message"></div></div>
+</div>
+<script>
+const text=`ขอให้มีชีวิตในแบบที่อยากเป็น มีความสุขกับทุกอย่างที่ได้ทำ
+
+ไม่มีอะไรทำให้ต้องเสียใจหรือเสียน้ำตาอีก
+
+ได้ใช้ชีวิตของตัวเองอย่างเต็มที่ เติบโตไปด้วยรอยยิ้มและความทรงจำที่ดี
+
+ไม่ว่าจะเจออะไรก็ผ่านไปได้แบบไม่ยากลำบาก
+
+เป็นที่รักของคนรอบข้าง มีแต่คนเอ็นดูและสนับสนุนในทุกทาง
+
+ยินดีเสมอที่ได้เจอเธอ ขอบคุณที่เกิดมาให้ได้เจอ
+
+อะไรที่ผ่านมา ทิ้งมันไว้ข้างหลัง แล้วเติบโตก้าวผ่านไปนะ
+
+❤️ พี่วุ้นรัก และภูมิใจในตัวน้องเสมอ ❤️
+
+🎂 สุขสันต์วันเกิดนะคะ`;
+function openCard(){cover.style.display='none';cake.style.display='block';}
+function blowCake(){flame.style.display='none';confetti({particleCount:220,spread:120});message.style.display='block';let i=0;message.innerHTML='';(function t(){if(i<text.length){message.innerHTML+=text[i++];setTimeout(t,35);}})();}
+</script></body></html>
