@@ -1,2 +1,2 @@
 # Happy-birthday-kub
-Happy birthday Nong Tea
+Happy birthday Nong Ter
